@@ -1,0 +1,68 @@
+{
+  "name": "babel-plugin-transform-nullish-coalescing-optional-chaining",
+  "type": "module",
+  "version": "0.0.1",
+  "packageManager": "pnpm@9.14.2",
+  "description": "A powerful Babel plugin that transforms verbose null/undefined checking patterns into modern optional chaining syntax",
+  "author": "kinaspletzy <felizarta.257339@tagum.sti.edu.ph>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinaspletzy/babel-plugin-transform-nullish-coalescing-optional-chaining.git"
+  },
+  "keywords": [
+    "babel-plugin",
+    "optional-chaining",
+    "typescript",
+    "plugin",
+    "babel",
+    "nullish-coalescing"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsc -w",
+    "build": "tsdown --clean",
+    "test": "vitest",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "prepublishOnly": "npm run build",
+    "coverage": "vitest run --coverage",
+    "release": "bumpp && npm publish",
+    "prepare": "npx simple-git-hooks"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^5.2.1",
+    "@babel/core": "^7.28.0",
+    "@babel/helper-plugin-utils": "^7.27.1",
+    "@babel/traverse": "^7.28.0",
+    "@babel/types": "^7.28.2",
+    "@types/babel__core": "^7.20.5",
+    "@types/babel__helper-plugin-utils": "^7.10.3",
+    "@types/babel__traverse": "^7.28.0",
+    "@types/node": "^24.2.1",
+    "bumpp": "^10.2.2",
+    "eslint": "^9.33.0",
+    "eslint-plugin-format": "^1.0.1",
+    "lint-staged": "^16.1.5",
+    "simple-git-hooks": "^2.13.1",
+    "tsdown": "^0.14.1",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*": "eslint --fix"
+  }
+}
